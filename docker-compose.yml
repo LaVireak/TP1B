@@ -20,7 +20,7 @@ services:
     image: laravel-agent:latest
     container_name: laravel-agent-tp01-I4C
     environment:
-      - "JENKINS_AGENT_SSH_PUBLIC_KEY=ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICgx+WbDG2mIXOlgp0qcQTrsElaDDMmNFsqDS9WtxvBZ"
+      - "JENKINS_AGENT_SSH_PUBKEY=ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIChwx9vNSNMJqsi2RQ9zriiBZEzyvA36ohS6R5iT2ygO"
     volumes:
       - "D:/Jenkins_agent:/var/jenkins_home"
     networks:
