@@ -1,0 +1,23 @@
+services:
+  jenkins:
+    image: jenkins/jenkins:lts
+    privileged: true
+    user: root
+    ports:
+      - 8080:8080 # for jenkins web interface
+      - 50000:50000 # for jenkins slave agents (runners)
+    container_name: jenkins-tp01-I4C
+    volumes:
+      # Bind host folder D:/Jenkins into container for persistent Jenkins data
+      - "D:/Jenkins:/var/jenkins_home"
+    links:
+      - "laravel-agent:laravel"
+
+  laravel-agent:
+    build: ./laravel-agent
+    image: laravel-agent:latest
+    container_name: laravel-agent-tp01-I4C
+    environment:
+      - "JENKINS_AGENT_SSH_PUBLIC_KEY=ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICgx+WbDG2mIXOlgp0qcQTrsElaDDMmNFsqDS9WtxvBZ"
+    volumes:
+      - "D:/Jenkins_agent:/var/jenkins_home"
